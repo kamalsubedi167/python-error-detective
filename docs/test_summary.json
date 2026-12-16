@@ -1,0 +1,38 @@
+{
+  "Ontology and knowledge-base content": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "Error identification and safety": {
+    "total": 85,
+    "passed": 85,
+    "failed": 0
+  },
+  "Ground truth (labels verified by running snippets)": {
+    "total": 54,
+    "passed": 54,
+    "failed": 0
+  },
+  "Fingerprint, tutoring and export": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "Learner storage": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "User interface (AppTest)": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "_total": {
+    "total": 187,
+    "passed": 187,
+    "failed": 0,
+    "result_line": "187 passed, 94 warnings in 4.58s"
+  }
+}

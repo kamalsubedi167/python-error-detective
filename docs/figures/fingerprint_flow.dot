@@ -1,0 +1,17 @@
+digraph G {
+ rankdir=TB; nodesep=0.35; ranksep=0.4; bgcolor="white";
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#374151", fillcolor="#F5F6F8", margin="0.15,0.08"];
+ edge [color="#6B7280", arrowsize=0.7, fontname="Helvetica", fontsize=11];
+ ev [label="Event log: diagnoses and practice answers"];
+ w  [label="Recency weight: w = 0.85 ^ (number of later events)"];
+ sc [label="Score per misconception: S = sum of w over its mistakes"];
+ rc [label="Recurring?\n2 or more mistakes and S >= 1.25", shape=diamond, fillcolor="#E9DCC3", margin="0.02,0.02"];
+ h  [label="Hints start\nat level 2"];
+ e  [label="Explanation adds\nconcept recap"];
+ x  [label="Exercise: highest-score\nmisconception; difficulty\nfrom recent accuracy"];
+ o  [label="Learning order:\nweak categories first"];
+ r  [label="Plain-language reason shown to the learner", fillcolor="#C3D8CC"];
+ ev -> w -> sc -> rc; rc -> h [label="yes"]; rc -> e [label="yes"]; sc -> x; sc -> o;
+ h -> r; e -> r; x -> r; o -> r;
+ {rank=same; h; e; x; o}
+}

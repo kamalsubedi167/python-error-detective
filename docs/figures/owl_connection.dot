@@ -1,0 +1,15 @@
+digraph G {
+ rankdir=TB; nodesep=0.45; ranksep=0.5; bgcolor="white";
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#374151", fillcolor="#F5F6F8", margin="0.16,0.1", width=2.7];
+ edge [color="#6B7280", arrowsize=0.7, fontname="Helvetica", fontsize=10];
+ s1 [label="1  python_errors.owl\nRDF/XML file, opens in Protégé", shape=cylinder, fillcolor="#C3D8CC"];
+ s2 [label="2  ontology_loader.py\nOwlready2 loads the file\ninto a private World"];
+ s3 [label="3  KnowledgeBase\nPython objects copied from the\nontology; exercises.json checked\nagainst it", fillcolor="#E9DCC3"];
+ s4 [label="4  error_detector.py\nchooses a misconception id\n(Python rules)"];
+ s5 [label="5  tutor.py\nlooks the id up: explanation,\nhints, solution, concept"];
+ s6 [label="6  app.py (Streamlit)\nshows the result and the reason", fillcolor="#B9C9DB"];
+ s1 -> s2 [label=" load"]; s2 -> s3 [label=" copy"];
+ s3 -> s5 [label=" query"]; s4 -> s5 [label=" id"]; s5 -> s6 [label=" text"];
+ {rank=same; s1; s2; s3} {rank=same; s4; s5; s6}
+ s1 -> s4 [style=invis]; s2 -> s5 [style=invis]; s3 -> s6 [style=invis];
+}

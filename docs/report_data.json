@@ -1,0 +1,893 @@
+{
+  "stats": {
+    "classes": 17,
+    "object_properties": 14,
+    "data_properties": 13,
+    "individuals": 143,
+    "owl_bytes": 71187,
+    "errors": 5,
+    "misconceptions": 13,
+    "exercises": 15,
+    "causes": 11,
+    "hints": 39,
+    "examples": 13,
+    "concepts": 8,
+    "loc_app_modules": 1472,
+    "loc_tests": 464
+  },
+  "loc": {
+    "__init__.py": 0,
+    "error_detector.py": 656,
+    "fingerprint.py": 139,
+    "ontology_loader.py": 234,
+    "storage.py": 72,
+    "tutor.py": 54,
+    "app.py": 317
+  },
+  "tests": {
+    "Ontology and knowledge-base content": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "Error identification and safety": {
+      "total": 85,
+      "passed": 85,
+      "failed": 0
+    },
+    "Ground truth (labels verified by running snippets)": {
+      "total": 54,
+      "passed": 54,
+      "failed": 0
+    },
+    "Fingerprint, tutoring and export": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "Learner storage": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "User interface (AppTest)": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "_total": {
+      "total": 187,
+      "passed": 187,
+      "failed": 0,
+      "result_line": "187 passed, 94 warnings in 4.58s"
+    }
+  },
+  "evaluation": {
+    "counts": {
+      "supported": 34,
+      "valid": 14,
+      "stretch": 6
+    },
+    "supported_type_correct": 34,
+    "supported_misconception_correct": 34,
+    "false_positives_on_valid": 0,
+    "stretch_detected": 0,
+    "per_type": {
+      "SyntaxError": {
+        "n": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "IndentationError": {
+        "n": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "NameError": {
+        "n": 9,
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7777777777777778
+      },
+      "IndexError": {
+        "n": 9,
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7777777777777778
+      },
+      "TypeError": {
+        "n": 9,
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7777777777777778
+      }
+    },
+    "rows": [
+      {
+        "id": "S1",
+        "group": "supported",
+        "expected": [
+          "SyntaxError",
+          "M_ColonOptional"
+        ],
+        "got": [
+          "SyntaxError",
+          "M_ColonOptional"
+        ]
+      },
+      {
+        "id": "S2",
+        "group": "supported",
+        "expected": [
+          "SyntaxError",
+          "M_ColonOptional"
+        ],
+        "got": [
+          "SyntaxError",
+          "M_ColonOptional"
+        ]
+      },
+      {
+        "id": "S3",
+        "group": "supported",
+        "expected": [
+          "SyntaxError",
+          "M_ColonOptional"
+        ],
+        "got": [
+          "SyntaxError",
+          "M_ColonOptional"
+        ]
+      },
+      {
+        "id": "S4",
+        "group": "supported",
+        "expected": [
+          "SyntaxError",
+          "M_AssignmentIsComparison"
+        ],
+        "got": [
+          "SyntaxError",
+          "M_AssignmentIsComparison"
+        ]
+      },
+      {
+        "id": "S5",
+        "group": "supported",
+        "expected": [
+          "SyntaxError",
+          "M_AssignmentIsComparison"
+        ],
+        "got": [
+          "SyntaxError",
+          "M_AssignmentIsComparison"
+        ]
+      },
+      {
+        "id": "S6",
+        "group": "supported",
+        "expected": [
+          "SyntaxError",
+          "M_DelimitersAutoClose"
+        ],
+        "got": [
+          "SyntaxError",
+          "M_DelimitersAutoClose"
+        ]
+      },
+      {
+        "id": "S7",
+        "group": "supported",
+        "expected": [
+          "SyntaxError",
+          "M_DelimitersAutoClose"
+        ],
+        "got": [
+          "SyntaxError",
+          "M_DelimitersAutoClose"
+        ]
+      },
+      {
+        "id": "S8",
+        "group": "supported",
+        "expected": [
+          "SyntaxError",
+          "M_DelimitersAutoClose"
+        ],
+        "got": [
+          "SyntaxError",
+          "M_DelimitersAutoClose"
+        ]
+      },
+      {
+        "id": "I1",
+        "group": "supported",
+        "expected": [
+          "IndentationError",
+          "M_BlockIndentOptional"
+        ],
+        "got": [
+          "IndentationError",
+          "M_BlockIndentOptional"
+        ]
+      },
+      {
+        "id": "I2",
+        "group": "supported",
+        "expected": [
+          "IndentationError",
+          "M_BlockIndentOptional"
+        ],
+        "got": [
+          "IndentationError",
+          "M_BlockIndentOptional"
+        ]
+      },
+      {
+        "id": "I3",
+        "group": "supported",
+        "expected": [
+          "IndentationError",
+          "M_IndentIsCosmetic"
+        ],
+        "got": [
+          "IndentationError",
+          "M_IndentIsCosmetic"
+        ]
+      },
+      {
+        "id": "I4",
+        "group": "supported",
+        "expected": [
+          "IndentationError",
+          "M_IndentIsCosmetic"
+        ],
+        "got": [
+          "IndentationError",
+          "M_IndentIsCosmetic"
+        ]
+      },
+      {
+        "id": "I5",
+        "group": "supported",
+        "expected": [
+          "IndentationError",
+          "M_IndentIsCosmetic"
+        ],
+        "got": [
+          "IndentationError",
+          "M_IndentIsCosmetic"
+        ]
+      },
+      {
+        "id": "N1",
+        "group": "supported",
+        "expected": [
+          "NameError",
+          "M_UseBeforeDefinition"
+        ],
+        "got": [
+          "NameError",
+          "M_UseBeforeDefinition"
+        ]
+      },
+      {
+        "id": "N2",
+        "group": "supported",
+        "expected": [
+          "NameError",
+          "M_UseBeforeDefinition"
+        ],
+        "got": [
+          "NameError",
+          "M_UseBeforeDefinition"
+        ]
+      },
+      {
+        "id": "N3",
+        "group": "supported",
+        "expected": [
+          "NameError",
+          "M_SpellingCaseTolerated"
+        ],
+        "got": [
+          "NameError",
+          "M_SpellingCaseTolerated"
+        ]
+      },
+      {
+        "id": "N4",
+        "group": "supported",
+        "expected": [
+          "NameError",
+          "M_SpellingCaseTolerated"
+        ],
+        "got": [
+          "NameError",
+          "M_SpellingCaseTolerated"
+        ]
+      },
+      {
+        "id": "N5",
+        "group": "supported",
+        "expected": [
+          "NameError",
+          "M_SpellingCaseTolerated"
+        ],
+        "got": [
+          "NameError",
+          "M_SpellingCaseTolerated"
+        ]
+      },
+      {
+        "id": "N6",
+        "group": "supported",
+        "expected": [
+          "NameError",
+          "M_ScopeLeak"
+        ],
+        "got": [
+          "NameError",
+          "M_ScopeLeak"
+        ]
+      },
+      {
+        "id": "N7",
+        "group": "supported",
+        "expected": [
+          "NameError",
+          "M_UseBeforeDefinition"
+        ],
+        "got": [
+          "NameError",
+          "M_UseBeforeDefinition"
+        ]
+      },
+      {
+        "id": "X1",
+        "group": "supported",
+        "expected": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ],
+        "got": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ]
+      },
+      {
+        "id": "X2",
+        "group": "supported",
+        "expected": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ],
+        "got": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ]
+      },
+      {
+        "id": "X3",
+        "group": "supported",
+        "expected": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ],
+        "got": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ]
+      },
+      {
+        "id": "X4",
+        "group": "supported",
+        "expected": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ],
+        "got": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ]
+      },
+      {
+        "id": "X5",
+        "group": "supported",
+        "expected": [
+          "IndexError",
+          "M_UncheckedIndexRange"
+        ],
+        "got": [
+          "IndexError",
+          "M_UncheckedIndexRange"
+        ]
+      },
+      {
+        "id": "X6",
+        "group": "supported",
+        "expected": [
+          "IndexError",
+          "M_UncheckedIndexRange"
+        ],
+        "got": [
+          "IndexError",
+          "M_UncheckedIndexRange"
+        ]
+      },
+      {
+        "id": "X7",
+        "group": "supported",
+        "expected": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ],
+        "got": [
+          "IndexError",
+          "M_OffByOneIndex"
+        ]
+      },
+      {
+        "id": "T1",
+        "group": "supported",
+        "expected": [
+          "TypeError",
+          "M_MixedTypeOperands"
+        ],
+        "got": [
+          "TypeError",
+          "M_MixedTypeOperands"
+        ]
+      },
+      {
+        "id": "T2",
+        "group": "supported",
+        "expected": [
+          "TypeError",
+          "M_InputIsNumber"
+        ],
+        "got": [
+          "TypeError",
+          "M_InputIsNumber"
+        ]
+      },
+      {
+        "id": "T3",
+        "group": "supported",
+        "expected": [
+          "TypeError",
+          "M_InputIsNumber"
+        ],
+        "got": [
+          "TypeError",
+          "M_InputIsNumber"
+        ]
+      },
+      {
+        "id": "T4",
+        "group": "supported",
+        "expected": [
+          "TypeError",
+          "M_OperationUnsupportedByType"
+        ],
+        "got": [
+          "TypeError",
+          "M_OperationUnsupportedByType"
+        ]
+      },
+      {
+        "id": "T5",
+        "group": "supported",
+        "expected": [
+          "TypeError",
+          "M_OperationUnsupportedByType"
+        ],
+        "got": [
+          "TypeError",
+          "M_OperationUnsupportedByType"
+        ]
+      },
+      {
+        "id": "T6",
+        "group": "supported",
+        "expected": [
+          "TypeError",
+          "M_OperationUnsupportedByType"
+        ],
+        "got": [
+          "TypeError",
+          "M_OperationUnsupportedByType"
+        ]
+      },
+      {
+        "id": "T7",
+        "group": "supported",
+        "expected": [
+          "TypeError",
+          "M_MixedTypeOperands"
+        ],
+        "got": [
+          "TypeError",
+          "M_MixedTypeOperands"
+        ]
+      },
+      {
+        "id": "V1",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V2",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V3",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V4",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V5",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V6",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V7",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V8",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V9",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V10",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V11",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V12",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V13",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "V14",
+        "group": "valid",
+        "expected": [
+          null,
+          null
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "O1",
+        "group": "stretch",
+        "expected": [
+          "TypeError",
+          "M_MixedTypeOperands"
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "O2",
+        "group": "stretch",
+        "expected": [
+          "NameError",
+          "M_UseBeforeDefinition"
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "O3",
+        "group": "stretch",
+        "expected": [
+          "IndexError",
+          "M_UncheckedIndexRange"
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "O4",
+        "group": "stretch",
+        "expected": [
+          "IndexError",
+          "M_UncheckedIndexRange"
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "O5",
+        "group": "stretch",
+        "expected": [
+          "TypeError",
+          "M_InputIsNumber"
+        ],
+        "got": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "O6",
+        "group": "stretch",
+        "expected": [
+          "NameError",
+          "M_UseBeforeDefinition"
+        ],
+        "got": [
+          null,
+          null
+        ]
+      }
+    ],
+    "scenario": [
+      {
+        "step": "Start (no history)",
+        "first_hint": 1,
+        "recurring": [],
+        "recommended": "EX01",
+        "top_topic": "SyntaxError"
+      },
+      {
+        "step": "Diagnosis 1 (scope mistake)",
+        "first_hint": 1,
+        "recurring": [],
+        "score": 1.0,
+        "recommended": "EX09",
+        "top_topic": "NameError",
+        "why": "Your recorded mistakes linked to 'Function variables assumed visible everywhere' have a weighted score of 1.00 (1 mistake), the highest among unfinished topics. You have no practice history on NameError, so I start at difficulty 1. The closest unsolved question for this misconception is at difficulty 3. Concept: Scope (builds on Variables)."
+      },
+      {
+        "step": "Diagnosis 2 (same mistake)",
+        "first_hint": 2,
+        "recurring": [
+          "M_ScopeLeak"
+        ],
+        "score": 1.85,
+        "recommended": "EX09",
+        "top_topic": "NameError",
+        "why": "Your recorded mistakes linked to 'Function variables assumed visible everywhere' have a weighted score of 1.85 (2 mistakes), the highest among unfinished topics. You have no practice history on NameError, so I start at difficulty 1. The closest unsolved question for this misconception is at difficulty 3. Concept: Scope (builds on Variables)."
+      },
+      {
+        "step": "Practice EX09 wrong",
+        "first_hint": 2,
+        "recurring": [
+          "M_ScopeLeak"
+        ],
+        "score": 2.57,
+        "recommended": "EX09",
+        "top_topic": "NameError",
+        "why": "Your recorded mistakes linked to 'Function variables assumed visible everywhere' have a weighted score of 2.57 (3 mistakes), the highest among unfinished topics. Your recent practice accuracy on NameError is 0% (< 50%), so I choose the easiest unsolved exercise. The closest unsolved question for this misconception is at difficulty 3. Concept: Scope (builds on Variables)."
+      },
+      {
+        "step": "Practice EX09 correct",
+        "first_hint": 2,
+        "recurring": [
+          "M_ScopeLeak"
+        ],
+        "score": 2.19,
+        "recommended": "EX01",
+        "top_topic": "NameError",
+        "why": "No mistakes are recorded against an unfinished topic, so I follow the default curriculum (easier categories first): next is a SyntaxError exercise at difficulty 1."
+      }
+    ]
+  },
+  "representative": [
+    {
+      "id": "DET-01",
+      "objective": "Missing colon is classified",
+      "input": "score = 72\nif score >= 50\n    print(\"Pass\")\n",
+      "expected": "SyntaxError / M_ColonOptional",
+      "actual": "SyntaxError / M_ColonOptional (parser)",
+      "result": "PASS"
+    },
+    {
+      "id": "DET-06",
+      "objective": "Name used before definition",
+      "input": "print(total)\ntotal = 10\n",
+      "expected": "NameError / M_UseBeforeDefinition",
+      "actual": "NameError / M_UseBeforeDefinition (static-analysis)",
+      "result": "PASS"
+    },
+    {
+      "id": "DET-08",
+      "objective": "Scope leak recognised",
+      "input": "def add_tax(price):\n    tax = price * 0.2\n    return price + tax\n\nadd_tax(50)\nprint(tax)\n",
+      "expected": "NameError / M_ScopeLeak",
+      "actual": "NameError / M_ScopeLeak (static-analysis)",
+      "result": "PASS"
+    },
+    {
+      "id": "DET-12",
+      "objective": "input() used as a number",
+      "input": "age = input(\"Age: \")\nnext_year = age + 1\nprint(next_year)\n",
+      "expected": "TypeError / M_InputIsNumber",
+      "actual": "TypeError / M_InputIsNumber (static-analysis)",
+      "result": "PASS"
+    },
+    {
+      "id": "DET-09",
+      "objective": "Index equal to length",
+      "input": "colours = [\"red\", \"green\", \"blue\"]\nprint(colours[3])\n",
+      "expected": "IndexError / M_OffByOneIndex",
+      "actual": "IndexError / M_OffByOneIndex (static-analysis)",
+      "result": "PASS"
+    },
+    {
+      "id": "INV-01",
+      "objective": "Empty input handled",
+      "input": "(empty string)",
+      "expected": "invalid_input, friendly note",
+      "actual": "invalid_input: Please enter or select some Python code first.",
+      "result": "PASS"
+    },
+    {
+      "id": "SEC-01",
+      "objective": "Learner code is never executed",
+      "input": "code that writes a file, then uses an undefined name",
+      "expected": "no file created; NameError reported",
+      "actual": "file created: False; reported: NameError",
+      "result": "PASS"
+    },
+    {
+      "id": "FP-05",
+      "objective": "Recurring misconception starts hints at level 2",
+      "input": "two logged ScopeLeak mistakes",
+      "expected": "first hint level 2",
+      "actual": "first hint level 2; score 1.85",
+      "result": "PASS"
+    },
+    {
+      "id": "UI-12",
+      "objective": "Missing ontology shows a message",
+      "input": "PED_ONTOLOGY_PATH set to a missing file",
+      "expected": "error message, no exception",
+      "actual": "message shown, no exception (AppTest)",
+      "result": "PASS"
+    }
+  ]
+}

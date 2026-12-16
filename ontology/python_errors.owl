@@ -1,0 +1,1358 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/pythonerrordetective/ontologies/2026/python-error-detective"
+         xmlns="http://www.semanticweb.org/pythonerrordetective/ontologies/2026/python-error-detective#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/pythonerrordetective/ontologies/2026/python-error-detective"/>
+
+<owl:ObjectProperty rdf:about="#hasCause">
+  <rdfs:domain rdf:resource="#ProgrammingError"/>
+  <rdfs:range rdf:resource="#CommonCause"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#associatedWithMisconception">
+  <rdfs:domain rdf:resource="#CommonCause"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#involvesConcept">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresConcept">
+  <rdfs:domain rdf:resource="#ProgrammingConcept"/>
+  <rdfs:range rdf:resource="#ProgrammingConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasExplanation">
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ProgrammingError"/>
+        <rdf:Description rdf:about="#Misconception"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#Explanation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasHint">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Hint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSolution">
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ProgrammingError"/>
+        <rdf:Description rdf:about="#Misconception"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#Solution"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasExample">
+  <rdfs:domain rdf:resource="#ProgrammingError"/>
+  <rdfs:range rdf:resource="#CodeExample"/>
+  <owl:inverseOf rdf:resource="#demonstratesError"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#demonstratesError">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#CodeExample"/>
+  <rdfs:range rdf:resource="#ProgrammingError"/>
+  <owl:inverseOf rdf:resource="#hasExample"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#illustratesMisconception">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#CodeExample"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recommendsExercise">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Exercise"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDifficulty">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ProgrammingError"/>
+        <rdf:Description rdf:about="#Misconception"/>
+        <rdf:Description rdf:about="#Exercise"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#DifficultyLevel"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasProgress">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#LearningProgress"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#progressOnMisconception">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningProgress"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#errorName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProgrammingError"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ProgrammingError"/>
+        <rdf:Description rdf:about="#CommonCause"/>
+        <rdf:Description rdf:about="#Misconception"/>
+        <rdf:Description rdf:about="#ProgrammingConcept"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#explanationText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Explanation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#solutionText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Solution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#codeSnippet">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#CodeExample"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctedCode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#CodeExample"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#exerciseId">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#difficultyValue">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DifficultyLevel"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#attemptCount">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningProgress"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctCount">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningProgress"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#mistakeScore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningProgress"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#ProgrammingError">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ProgrammingConcept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CommonCause">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Explanation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Solution">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CodeExample">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Exercise">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Learner">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningProgress">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DifficultyLevel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SyntaxError">
+  <rdfs:subClassOf rdf:resource="#ProgrammingError"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NameError">
+  <rdfs:subClassOf rdf:resource="#ProgrammingError"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TypeError">
+  <rdfs:subClassOf rdf:resource="#ProgrammingError"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IndexError">
+  <rdfs:subClassOf rdf:resource="#ProgrammingError"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IndentationError">
+  <rdfs:subClassOf rdf:resource="#SyntaxError"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Beginner">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyValue>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Beginner</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Intermediate">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyValue>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermediate</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Advanced">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyValue>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Advanced</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_Variables">
+  <rdf:type rdf:resource="#ProgrammingConcept"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Creating and using variables (names bound to values).</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Variables</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_Scope">
+  <rdf:type rdf:resource="#ProgrammingConcept"/>
+  <requiresConcept rdf:resource="#Concept_Variables"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Where a name is visible: local versus global scope.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scope</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_DataTypes">
+  <rdf:type rdf:resource="#ProgrammingConcept"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Basic types (int, float, str, list) and what each can do.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DataTypes</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_TypeConversion">
+  <rdf:type rdf:resource="#ProgrammingConcept"/>
+  <requiresConcept rdf:resource="#Concept_DataTypes"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Converting between types with int(), float() and str().</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TypeConversion</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_ListIndexing">
+  <rdf:type rdf:resource="#ProgrammingConcept"/>
+  <requiresConcept rdf:resource="#Concept_DataTypes"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Zero-based positions and valid index ranges in lists.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ListIndexing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_CodeBlocks">
+  <rdf:type rdf:resource="#ProgrammingConcept"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indentation-defined blocks under if, for, while and def.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CodeBlocks</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_StatementSyntax">
+  <rdf:type rdf:resource="#ProgrammingConcept"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Punctuation and delimiters that form valid statements.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">StatementSyntax</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concept_Conditions">
+  <rdf:type rdf:resource="#ProgrammingConcept"/>
+  <requiresConcept rdf:resource="#Concept_StatementSyntax"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boolean tests with comparison operators in if and while.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Conditions</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Err_SyntaxError">
+  <rdf:type rdf:resource="#SyntaxError"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <hasExplanation rdf:resource="#Expl_SyntaxError"/>
+  <hasSolution rdf:resource="#Sol_SyntaxError"/>
+  <hasCause rdf:resource="#C_MissingColon"/>
+  <hasCause rdf:resource="#C_AssignInCondition"/>
+  <hasCause rdf:resource="#C_UnbalancedDelimiter"/>
+  <errorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SyntaxError</errorName>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The code breaks Python's grammar, so it cannot be parsed and nothing runs.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SyntaxError</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_SyntaxError">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A SyntaxError is raised before any line runs, because Python must read the whole file first. The message points near the place where the grammar broke, which is sometimes one line after the real mistake.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_SyntaxError">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Read the line named in the message and the line above it, then check colons, brackets, quotation marks and operators.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Err_IndentationError">
+  <rdf:type rdf:resource="#IndentationError"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <hasExplanation rdf:resource="#Expl_IndentationError"/>
+  <hasSolution rdf:resource="#Sol_IndentationError"/>
+  <hasCause rdf:resource="#C_BlockBodyMissingIndent"/>
+  <hasCause rdf:resource="#C_InconsistentIndent"/>
+  <errorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IndentationError</errorName>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A kind of SyntaxError caused by missing, extra or inconsistent indentation.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IndentationError</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_IndentationError">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IndentationError is a subclass of SyntaxError in Python. Because indentation defines blocks, a missing, extra or uneven indent stops the program from being parsed.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_IndentationError">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indent each block body consistently, using four spaces per level and never mixing tabs with spaces.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Err_NameError">
+  <rdf:type rdf:resource="#NameError"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasExplanation rdf:resource="#Expl_NameError"/>
+  <hasSolution rdf:resource="#Sol_NameError"/>
+  <hasCause rdf:resource="#C_NameNeverAssigned"/>
+  <hasCause rdf:resource="#C_NameSpelledDifferently"/>
+  <hasCause rdf:resource="#C_NameOutOfScope"/>
+  <errorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NameError</errorName>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A name is used that Python has not defined at that point in the program.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NameError</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_NameError">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A NameError appears while the program is running, when it reaches a name that has no value yet. Because it is a run-time error, earlier lines may already have run.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_NameError">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Make sure the name is assigned before it is used, spelled identically, and visible from where it is used.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Err_IndexError">
+  <rdf:type rdf:resource="#IndexError"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasExplanation rdf:resource="#Expl_IndexError"/>
+  <hasSolution rdf:resource="#Sol_IndexError"/>
+  <hasCause rdf:resource="#C_IndexPastEnd"/>
+  <errorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IndexError</errorName>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A position outside the valid range of a list, tuple or string is requested.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IndexError</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_IndexError">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IndexError is raised at run time when you read a position that does not exist. Valid positions run from 0 to length minus one.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_IndexError">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check the length before indexing, and remember the last valid index is len(items) - 1.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Err_TypeError">
+  <rdf:type rdf:resource="#TypeError"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <hasExplanation rdf:resource="#Expl_TypeError"/>
+  <hasSolution rdf:resource="#Sol_TypeError"/>
+  <hasCause rdf:resource="#C_IncompatibleOperands"/>
+  <hasCause rdf:resource="#C_InvalidOperationOnValue"/>
+  <errorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TypeError</errorName>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An operation is applied to a value whose type does not support it.</description>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TypeError</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_TypeError">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TypeError is raised at run time when an operator or function receives a type it cannot handle, for example adding text to a number.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_TypeError">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check the type of each value with type(x) and convert explicitly with int(), float() or str().</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_ColonOptional">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_StatementSyntax"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <hasExplanation rdf:resource="#Expl_M_ColonOptional"/>
+  <hasSolution rdf:resource="#Sol_M_ColonOptional"/>
+  <hasHint rdf:resource="#Hint_M_ColonOptional_1"/>
+  <hasHint rdf:resource="#Hint_M_ColonOptional_2"/>
+  <hasHint rdf:resource="#Hint_M_ColonOptional_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX01"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Colon treated as optional</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner believes the colon at the end of an if, for, while or def line can be left out.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_ColonOptional">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In Python a colon ends the header of a compound statement such as if, for, while or def. It tells Python that an indented block follows. Without it the parser cannot tell where the header stops, so it reports a SyntaxError instead of guessing.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_ColonOptional">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add ':' to the end of the if/for/while/def line, for example: if score &gt;= 50:</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_ColonOptional_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Look at the end of the line that starts the block (if, for, while or def). Which character does Python expect there?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_ColonOptional_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python is pointing at a header line. Compare its ending with a correct header such as: for i in range(3):</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_ColonOptional_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add a colon at the very end of the header line, then indent the lines that belong to it.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_ColonOptional">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_SyntaxError"/>
+  <illustratesMisconception rdf:resource="#M_ColonOptional"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">score = 72
+if score &gt;= 50
+    print("Pass")
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">score = 72
+if score &gt;= 50:
+    print("Pass")
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_AssignmentIsComparison">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_Conditions"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <hasExplanation rdf:resource="#Expl_M_AssignmentIsComparison"/>
+  <hasSolution rdf:resource="#Sol_M_AssignmentIsComparison"/>
+  <hasHint rdf:resource="#Hint_M_AssignmentIsComparison_1"/>
+  <hasHint rdf:resource="#Hint_M_AssignmentIsComparison_2"/>
+  <hasHint rdf:resource="#Hint_M_AssignmentIsComparison_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX03"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assignment mistaken for comparison</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner writes a single = (assignment) where a test of equality (==) is needed.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_AssignmentIsComparison">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A single = stores a value in a variable, whereas == asks whether two values are equal. A condition must produce True or False, so assigning inside an if or while condition is not allowed and Python raises a SyntaxError.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_AssignmentIsComparison">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use == to compare inside conditions and keep = for assigning to variables.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_AssignmentIsComparison_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In a condition you ask a question rather than store a value. Which operator asks 'are these equal?'</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_AssignmentIsComparison_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check the operator inside the if or while condition. Is it assigning or comparing?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_AssignmentIsComparison_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Replace the single = in the condition with == (for example: if age == 18:).</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_AssignmentIsComparison">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_SyntaxError"/>
+  <illustratesMisconception rdf:resource="#M_AssignmentIsComparison"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">age = 20
+if age = 18:
+    print("Exactly 18")
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">age = 20
+if age == 18:
+    print("Exactly 18")
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_DelimitersAutoClose">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_StatementSyntax"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasExplanation rdf:resource="#Expl_M_DelimitersAutoClose"/>
+  <hasSolution rdf:resource="#Sol_M_DelimitersAutoClose"/>
+  <hasHint rdf:resource="#Hint_M_DelimitersAutoClose_1"/>
+  <hasHint rdf:resource="#Hint_M_DelimitersAutoClose_2"/>
+  <hasHint rdf:resource="#Hint_M_DelimitersAutoClose_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX02"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Brackets and quotes assumed to close themselves</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner leaves a bracket, parenthesis or quotation mark unclosed, expecting Python to infer the end.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_DelimitersAutoClose">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Every opening parenthesis, bracket, brace or quotation mark needs a matching closing one. Python does not infer where a group ends, so an unclosed delimiter makes everything after it part of one unfinished expression.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_DelimitersAutoClose">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Match every opening bracket or quote with a closing one; an editor that highlights matching brackets helps.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_DelimitersAutoClose_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Count the opening and closing brackets on the reported line and the line before it. Do they match?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_DelimitersAutoClose_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python usually reports the line where the bracket was opened, not where it should have been closed.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_DelimitersAutoClose_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add the missing closing character, such as ), ] or }, or the closing quotation mark, where the expression should end.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_DelimitersAutoClose">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_SyntaxError"/>
+  <illustratesMisconception rdf:resource="#M_DelimitersAutoClose"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">total = (3 + 4) * (2 + 5
+print(total)
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">total = (3 + 4) * (2 + 5)
+print(total)
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_BlockIndentOptional">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_CodeBlocks"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <hasExplanation rdf:resource="#Expl_M_BlockIndentOptional"/>
+  <hasSolution rdf:resource="#Sol_M_BlockIndentOptional"/>
+  <hasHint rdf:resource="#Hint_M_BlockIndentOptional_1"/>
+  <hasHint rdf:resource="#Hint_M_BlockIndentOptional_2"/>
+  <hasHint rdf:resource="#Hint_M_BlockIndentOptional_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX04"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Block body left unindented</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner writes the body of an if, for or def at the same level as its header.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_BlockIndentOptional">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python marks blocks with indentation rather than braces. The lines after a header must be indented; otherwise the block is empty and Python raises an IndentationError.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_BlockIndentOptional">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indent the block body by four spaces under its header.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_BlockIndentOptional_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Look at the line right after the header that ends in a colon. Does it start in a different column from the header?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_BlockIndentOptional_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The line after the colon starts in the same column as the header, but a block body must be indented.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_BlockIndentOptional_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indent every line that belongs to the block by the same amount, normally four spaces.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_BlockIndentOptional">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_IndentationError"/>
+  <illustratesMisconception rdf:resource="#M_BlockIndentOptional"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for n in range(3):
+print(n)
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for n in range(3):
+    print(n)
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_IndentIsCosmetic">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_CodeBlocks"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasExplanation rdf:resource="#Expl_M_IndentIsCosmetic"/>
+  <hasSolution rdf:resource="#Sol_M_IndentIsCosmetic"/>
+  <hasHint rdf:resource="#Hint_M_IndentIsCosmetic_1"/>
+  <hasHint rdf:resource="#Hint_M_IndentIsCosmetic_2"/>
+  <hasHint rdf:resource="#Hint_M_IndentIsCosmetic_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX05"/>
+  <recommendsExercise rdf:resource="#Ex_EX06"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indentation treated as cosmetic</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner varies indentation freely, mixes tabs and spaces, or indents lines that do not start a block.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_IndentIsCosmetic">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In Python, indentation is part of the grammar because it groups statements. An extra indent, an indent that matches no earlier level, or mixed tabs and spaces break the structure and raise an IndentationError (or TabError).</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_IndentIsCosmetic">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use consistent four-space indentation and set the editor to insert spaces for the Tab key.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_IndentIsCosmetic_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check that statements in the same block start in exactly the same column.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_IndentIsCosmetic_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One line is indented more or less than its neighbours. Align it with the other lines of its block.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_IndentIsCosmetic_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use four spaces per level, never mix tabs and spaces, and align sibling statements exactly.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_IndentIsCosmetic">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_IndentationError"/>
+  <illustratesMisconception rdf:resource="#M_IndentIsCosmetic"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def greet(name):
+    message = "Hi " + name
+      print(message)
+greet("Sam")
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def greet(name):
+    message = "Hi " + name
+    print(message)
+greet("Sam")
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_UseBeforeDefinition">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_Variables"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <hasExplanation rdf:resource="#Expl_M_UseBeforeDefinition"/>
+  <hasSolution rdf:resource="#Sol_M_UseBeforeDefinition"/>
+  <hasHint rdf:resource="#Hint_M_UseBeforeDefinition_1"/>
+  <hasHint rdf:resource="#Hint_M_UseBeforeDefinition_2"/>
+  <hasHint rdf:resource="#Hint_M_UseBeforeDefinition_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX07"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Name used before it is created</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner uses a variable before any assignment has run, assuming Python knows names in advance.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_UseBeforeDefinition">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python runs statements from top to bottom, and a name exists only after an assignment, def, import or loop has bound it. Using a name earlier raises a NameError, even if the assignment appears later in the file.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_UseBeforeDefinition">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Define (assign) the variable before using it, for example set total = 0 before the line that prints it.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_UseBeforeDefinition_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python reads your code line by line. When this line runs, has the variable been given a value yet?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_UseBeforeDefinition_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the line where the name is first assigned. Is it above or below the line that uses it?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_UseBeforeDefinition_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Move the assignment above the first use, or assign a starting value before the name is used.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_UseBeforeDefinition">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_NameError"/>
+  <illustratesMisconception rdf:resource="#M_UseBeforeDefinition"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">print(total)
+total = 10
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">total = 10
+print(total)
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_SpellingCaseTolerated">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_Variables"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasExplanation rdf:resource="#Expl_M_SpellingCaseTolerated"/>
+  <hasSolution rdf:resource="#Sol_M_SpellingCaseTolerated"/>
+  <hasHint rdf:resource="#Hint_M_SpellingCaseTolerated_1"/>
+  <hasHint rdf:resource="#Hint_M_SpellingCaseTolerated_2"/>
+  <hasHint rdf:resource="#Hint_M_SpellingCaseTolerated_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX08"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Spelling and capitalisation treated as flexible</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner writes a name with different spelling or capitalisation from where it was defined.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_SpellingCaseTolerated">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python names are case-sensitive and must match exactly: Score, score and SCORE are three different names. A name that differs by one letter or capital is simply a name that was never defined.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_SpellingCaseTolerated">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use exactly the same spelling and capitalisation everywhere, and pick one naming style such as snake_case.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_SpellingCaseTolerated_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Compare the name in the error with the name you created. Are they identical letter for letter, capital for capital?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_SpellingCaseTolerated_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Look at the suggestion shown with the diagnosis: a very similar name already exists in your code.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_SpellingCaseTolerated_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rewrite the name so it matches the original definition exactly, including capitals and underscores.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_SpellingCaseTolerated">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_NameError"/>
+  <illustratesMisconception rdf:resource="#M_SpellingCaseTolerated"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Name = "Asha"
+print("Hello, " + name)
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name = "Asha"
+print("Hello, " + name)
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_ScopeLeak">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_Scope"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <hasExplanation rdf:resource="#Expl_M_ScopeLeak"/>
+  <hasSolution rdf:resource="#Sol_M_ScopeLeak"/>
+  <hasHint rdf:resource="#Hint_M_ScopeLeak_1"/>
+  <hasHint rdf:resource="#Hint_M_ScopeLeak_2"/>
+  <hasHint rdf:resource="#Hint_M_ScopeLeak_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX09"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Function variables assumed visible everywhere</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner uses outside a function a variable that was created inside it.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_ScopeLeak">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A variable assigned inside a function is local: it exists only while the function runs. Code outside the function cannot see it, so using it there raises a NameError. Values leave a function through return.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_ScopeLeak">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Return values from functions and assign the result to a variable in the calling code.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_ScopeLeak_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Where was this variable created: inside a function or outside? Who is allowed to see it?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_ScopeLeak_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The variable is created inside a function. When that function finishes, its local variables disappear.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_ScopeLeak_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Return the value from the function (return tax) and store it: tax = add_tax(50).</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_ScopeLeak">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_NameError"/>
+  <illustratesMisconception rdf:resource="#M_ScopeLeak"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def add_tax(price):
+    tax = price * 0.2
+    return price + tax
+
+add_tax(50)
+print(tax)
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def add_tax(price):
+    tax = price * 0.2
+    return price + tax
+
+total = add_tax(50)
+print(total)
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_OffByOneIndex">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_ListIndexing"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <hasExplanation rdf:resource="#Expl_M_OffByOneIndex"/>
+  <hasSolution rdf:resource="#Sol_M_OffByOneIndex"/>
+  <hasHint rdf:resource="#Hint_M_OffByOneIndex_1"/>
+  <hasHint rdf:resource="#Hint_M_OffByOneIndex_2"/>
+  <hasHint rdf:resource="#Hint_M_OffByOneIndex_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX10"/>
+  <recommendsExercise rdf:resource="#Ex_EX12"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Positions counted from 1, or length used as last index</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner expects list positions to start at 1, or treats the length as the last valid index.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_OffByOneIndex">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">List positions start at 0, so a list of three items has valid indexes 0, 1 and 2. Index 3, or index len(items), is one past the end and raises an IndexError.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_OffByOneIndex">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Valid indexes are 0 to len-1; loop with range(len(items)) or iterate directly with: for item in items.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_OffByOneIndex_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How many items does the list have, and what is the first index? Write the valid indexes down.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_OffByOneIndex_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The index you used equals the length of the list. Valid indexes stop one short of the length.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_OffByOneIndex_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use len(items) - 1 or -1 for the last item, and range(len(items)) when looping.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_OffByOneIndex">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_IndexError"/>
+  <illustratesMisconception rdf:resource="#M_OffByOneIndex"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">colours = ["red", "green", "blue"]
+print(colours[3])
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">colours = ["red", "green", "blue"]
+print(colours[2])
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_UncheckedIndexRange">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_ListIndexing"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasExplanation rdf:resource="#Expl_M_UncheckedIndexRange"/>
+  <hasSolution rdf:resource="#Sol_M_UncheckedIndexRange"/>
+  <hasHint rdf:resource="#Hint_M_UncheckedIndexRange_1"/>
+  <hasHint rdf:resource="#Hint_M_UncheckedIndexRange_2"/>
+  <hasHint rdf:resource="#Hint_M_UncheckedIndexRange_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX11"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Index assumed to exist</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner reads an index without checking that the list is long enough, for example on an empty list.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_UncheckedIndexRange">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An index is only valid when the list is long enough. Reading items[0] from an empty list, or an index larger than the length allows, raises an IndexError at run time.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_UncheckedIndexRange">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check len(items) (or the list's truthiness) before indexing, or use try/except IndexError when failure is expected.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_UncheckedIndexRange_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Could this list be empty or shorter than you expect when this line runs?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_UncheckedIndexRange_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The list has fewer items than the index needs. Check its length before reading.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_UncheckedIndexRange_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guard the access with: if len(items) &gt; 0: (or: if items:) before using items[0].</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_UncheckedIndexRange">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_IndexError"/>
+  <illustratesMisconception rdf:resource="#M_UncheckedIndexRange"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">queue = []
+first = queue[0]
+print(first)
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">queue = []
+if queue:
+    first = queue[0]
+    print(first)
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_MixedTypeOperands">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_DataTypes"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <hasExplanation rdf:resource="#Expl_M_MixedTypeOperands"/>
+  <hasSolution rdf:resource="#Sol_M_MixedTypeOperands"/>
+  <hasHint rdf:resource="#Hint_M_MixedTypeOperands_1"/>
+  <hasHint rdf:resource="#Hint_M_MixedTypeOperands_2"/>
+  <hasHint rdf:resource="#Hint_M_MixedTypeOperands_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX13"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Different types combined as if compatible</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner joins or calculates with values of incompatible types, such as text and a number.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_MixedTypeOperands">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Operators work on specific combinations of types. The + sign joins text with text and adds numbers to numbers, but Python will not silently turn a number into text, so str + int raises a TypeError.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_MixedTypeOperands">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Convert explicitly: str(items) when building text, int() or float() for arithmetic.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_MixedTypeOperands_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What type is each side of the + sign: text or number?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_MixedTypeOperands_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One side is text (a str) and the other is a number. Python will not convert one automatically.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_MixedTypeOperands_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Convert the number with str(...) when building text, or convert text with int(...) before calculating.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_MixedTypeOperands">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_TypeError"/>
+  <illustratesMisconception rdf:resource="#M_MixedTypeOperands"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">items = 3
+message = "You have " + items + " items"
+print(message)
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">items = 3
+message = "You have " + str(items) + " items"
+print(message)
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_InputIsNumber">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_TypeConversion"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasExplanation rdf:resource="#Expl_M_InputIsNumber"/>
+  <hasSolution rdf:resource="#Sol_M_InputIsNumber"/>
+  <hasHint rdf:resource="#Hint_M_InputIsNumber_1"/>
+  <hasHint rdf:resource="#Hint_M_InputIsNumber_2"/>
+  <hasHint rdf:resource="#Hint_M_InputIsNumber_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX14"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">input() assumed to return a number</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner treats the result of input() as a number, but it is always text.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_InputIsNumber">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">input() always returns a string, even when the user types digits. Arithmetic that mixes that string with a number raises a TypeError until you convert it with int() or float().</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_InputIsNumber">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Convert input immediately: int(input(...)) or float(input(...)).</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_InputIsNumber_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What type does input() give back when someone types 5: the number 5 or the text '5'?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_InputIsNumber_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The variable comes from input(), so it holds text. The arithmetic needs a number.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_InputIsNumber_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wrap the call when you read the value: age = int(input('Age: ')).</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_InputIsNumber">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_TypeError"/>
+  <illustratesMisconception rdf:resource="#M_InputIsNumber"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">age = input("Age: ")
+next_year = age + 1
+print(next_year)
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">age = int(input("Age: "))
+next_year = age + 1
+print(next_year)
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M_OperationUnsupportedByType">
+  <rdf:type rdf:resource="#Misconception"/>
+  <involvesConcept rdf:resource="#Concept_DataTypes"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <hasExplanation rdf:resource="#Expl_M_OperationUnsupportedByType"/>
+  <hasSolution rdf:resource="#Sol_M_OperationUnsupportedByType"/>
+  <hasHint rdf:resource="#Hint_M_OperationUnsupportedByType_1"/>
+  <hasHint rdf:resource="#Hint_M_OperationUnsupportedByType_2"/>
+  <hasHint rdf:resource="#Hint_M_OperationUnsupportedByType_3"/>
+  <recommendsExercise rdf:resource="#Ex_EX15"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Operation applied to a type that cannot do it</rdfs:label>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The learner calls, indexes or iterates over a value whose type does not support that operation.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expl_M_OperationUnsupportedByType">
+  <rdf:type rdf:resource="#Explanation"/>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Each type supports specific operations. Round brackets call functions and square brackets index sequences. Using them on an int raises a TypeError such as 'int' object is not callable or not subscriptable.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sol_M_OperationUnsupportedByType">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check the type with type(x), use only operations that type supports, and never reuse function names as variable names.</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_OperationUnsupportedByType_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What type of value does this variable hold? Does that type support what you are doing with it?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_OperationUnsupportedByType_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You are using () or [] on a value that is a plain number. Numbers are neither functions nor sequences.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_M_OperationUnsupportedByType_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use the variable directly, use a list or string if you need positions, or rename a variable that hides a function.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CE_OperationUnsupportedByType">
+  <rdf:type rdf:resource="#CodeExample"/>
+  <demonstratesError rdf:resource="#Err_TypeError"/>
+  <illustratesMisconception rdf:resource="#M_OperationUnsupportedByType"/>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count = 5
+print(count[0])
+</codeSnippet>
+  <correctedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count = [5]
+print(count[0])
+</correctedCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_MissingColon">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_ColonOptional"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A colon is missing at the end of an if, for, while, def or class line.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_AssignInCondition">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_AssignmentIsComparison"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A single = appears inside an if or while condition.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_UnbalancedDelimiter">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_DelimitersAutoClose"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A bracket, parenthesis or quotation mark is opened but never closed.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_BlockBodyMissingIndent">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_BlockIndentOptional"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The body of a block is not indented under its header line.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_InconsistentIndent">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_IndentIsCosmetic"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indentation is uneven, extra, or mixes tabs and spaces.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_NameNeverAssigned">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_UseBeforeDefinition"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A name is read before it has been assigned, or is never assigned.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_NameSpelledDifferently">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_SpellingCaseTolerated"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A name is spelled or capitalised differently from its definition.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_NameOutOfScope">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_ScopeLeak"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A function's local variable is used outside that function.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_IndexPastEnd">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_OffByOneIndex"/>
+  <associatedWithMisconception rdf:resource="#M_UncheckedIndexRange"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An index equals or exceeds the length of the sequence.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_IncompatibleOperands">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_MixedTypeOperands"/>
+  <associatedWithMisconception rdf:resource="#M_InputIsNumber"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An operator joins values of incompatible types.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#C_InvalidOperationOnValue">
+  <rdf:type rdf:resource="#CommonCause"/>
+  <associatedWithMisconception rdf:resource="#M_OperationUnsupportedByType"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A value is called, indexed or iterated although its type does not allow it.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX01">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX01</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX02">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX02</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX03">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX03</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX04">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX04</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX05">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX05</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX06">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX06</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX07">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX07</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX08">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX08</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX09">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX09</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX10">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX10</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX11">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX11</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX12">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX12</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX13">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX13</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX14">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX14</exerciseId>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ex_EX15">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <exerciseId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EX15</exerciseId>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ProgrammingError"/>
+    <rdf:Description rdf:about="#ProgrammingConcept"/>
+    <rdf:Description rdf:about="#CommonCause"/>
+    <rdf:Description rdf:about="#Misconception"/>
+    <rdf:Description rdf:about="#Explanation"/>
+    <rdf:Description rdf:about="#Hint"/>
+    <rdf:Description rdf:about="#Solution"/>
+    <rdf:Description rdf:about="#CodeExample"/>
+    <rdf:Description rdf:about="#Exercise"/>
+    <rdf:Description rdf:about="#Learner"/>
+    <rdf:Description rdf:about="#LearningProgress"/>
+    <rdf:Description rdf:about="#DifficultyLevel"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#SyntaxError"/>
+    <rdf:Description rdf:about="#NameError"/>
+    <rdf:Description rdf:about="#TypeError"/>
+    <rdf:Description rdf:about="#IndexError"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

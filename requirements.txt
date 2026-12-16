@@ -1,0 +1,4 @@
+# versions this project was built and tested with (Python 3.12)
+owlready2==0.51
+streamlit==1.68.0
+pytest==9.2.0

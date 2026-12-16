@@ -1,0 +1,9 @@
+data/learners/*.json
+data/learners/*.corrupt
+__pycache__/
+.venv/
+*.pyc
+*.sqlite3
+report/pages.json
+report/words.json
+report/registry.json

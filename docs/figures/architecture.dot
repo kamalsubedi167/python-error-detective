@@ -1,0 +1,18 @@
+digraph G {
+ rankdir=TB; nodesep=0.35; ranksep=0.45; bgcolor="white";
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#374151", fillcolor="#F5F6F8", margin="0.15,0.08"];
+ edge [color="#6B7280", fontname="Helvetica", fontsize=9, arrowsize=0.7];
+ ui [label="Streamlit interface (app.py)\nHome | Error Detective | Learn | Practice | Progress | About", fillcolor="#B9C9DB"];
+ det [label="error_detector.py\nast.parse + static rules\n(never executes code)"];
+ tut [label="tutor.py\nbuilds explanation,\nhints, rationale"];
+ fin [label="fingerprint.py\nMisconception Fingerprint\n(weighted rules)", fillcolor="#E9DCC3"];
+ sto [label="storage.py\nlocal JSON attempt log"];
+ loa [label="ontology_loader.py\nOwlready2 to Python objects"];
+ owl [label="python_errors.owl\n(OWL; opens in Protégé)", shape=cylinder, fillcolor="#C3D8CC"];
+ exj [label="exercises.json\nquestion wording", shape=cylinder];
+ hm [label="HermiT reasoner\n(consistency check)", shape=ellipse, style="dashed", fillcolor="white"];
+ ui -> det [label="learner code"]; ui -> tut [label="diagnosis"]; ui -> fin [label="profile, recommendation"];
+ det -> tut [label="finding"]; fin -> tut [label="hint level,\nexplanation mode"]; ui -> sto [label="log attempt"]; sto -> fin [label="events"];
+ tut -> loa [label="query"]; fin -> loa [label="query"]; loa -> owl [label="load"]; loa -> exj [label="merge"]; hm -> owl [style=dashed, label="validate"];
+ {rank=same; det; tut; fin; sto}
+}

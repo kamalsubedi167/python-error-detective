@@ -1,0 +1,332 @@
+[
+  {
+    "id": "EX01",
+    "error_type": "SyntaxError",
+    "misconception": "M_ColonOptional",
+    "difficulty": 1,
+    "prompt": "What does Python report for this code?",
+    "code": "for i in range(3)\n    print(i)\n",
+    "options": [
+      "SyntaxError: expected ':'",
+      "IndentationError: expected an indented block",
+      "NameError: name 'i' is not defined",
+      "It prints 0, 1 and 2"
+    ],
+    "answer": 0,
+    "expected_error": "SyntaxError",
+    "feedback_correct": "Correct. A for header must end with a colon; without it the file cannot be parsed.",
+    "feedback_wrong": {
+      "1": "The body is indented correctly. The problem is the header line, which is missing its colon.",
+      "2": "i is created by the for statement itself, so no NameError arises. Python never gets that far.",
+      "3": "Python must parse the whole file first, and the missing colon stops it before anything runs."
+    }
+  },
+  {
+    "id": "EX02",
+    "error_type": "SyntaxError",
+    "misconception": "M_DelimitersAutoClose",
+    "difficulty": 2,
+    "prompt": "Why does this code fail?",
+    "code": "names = [\"Ada\", \"Alan\"\nprint(names)\n",
+    "options": [
+      "The list's opening bracket is never closed",
+      "print() needs quotation marks around names",
+      "A list must be written on a single line",
+      "Python closes brackets automatically at the end of a line"
+    ],
+    "answer": 0,
+    "expected_error": "SyntaxError",
+    "feedback_correct": "Correct. The [ was never closed, so Python reads the next line as part of the same list.",
+    "feedback_wrong": {
+      "1": "names is a variable, so print(names) is correct without quotes.",
+      "2": "Lists may span several lines, but only when the brackets are closed.",
+      "3": "Python never closes brackets for you; this is exactly what causes the error."
+    }
+  },
+  {
+    "id": "EX03",
+    "error_type": "SyntaxError",
+    "misconception": "M_AssignmentIsComparison",
+    "difficulty": 3,
+    "prompt": "Which change fixes the loop header?",
+    "code": "balance = 0\nwhile balance = 0:\n    balance = 5\n",
+    "options": [
+      "while balance == 0:",
+      "while balance := 0:",
+      "while balance is = 0:",
+      "while (balance = 0):"
+    ],
+    "answer": 0,
+    "expected_error": "SyntaxError",
+    "feedback_correct": "Correct. == compares two values, whereas a single = assigns.",
+    "feedback_wrong": {
+      "1": ":= assigns inside an expression and still does not test equality; the loop would also never end.",
+      "2": "'is =' is not valid Python syntax.",
+      "3": "Brackets do not change = into a comparison; assignment is still not allowed in a condition."
+    }
+  },
+  {
+    "id": "EX04",
+    "error_type": "IndentationError",
+    "misconception": "M_BlockIndentOptional",
+    "difficulty": 1,
+    "prompt": "What is wrong with this code?",
+    "code": "if 5 > 3:\nprint(\"yes\")\n",
+    "options": [
+      "The line after the colon must be indented",
+      "5 > 3 is not a valid condition",
+      "print needs a capital letter",
+      "Nothing is wrong; it prints yes"
+    ],
+    "answer": 0,
+    "expected_error": "IndentationError",
+    "feedback_correct": "Correct. Python expects an indented block after a header that ends in a colon.",
+    "feedback_wrong": {
+      "1": "5 > 3 is a perfectly valid condition.",
+      "2": "print is always lower case in Python.",
+      "3": "Python reports an IndentationError because the block under if is empty."
+    }
+  },
+  {
+    "id": "EX05",
+    "error_type": "IndentationError",
+    "misconception": "M_IndentIsCosmetic",
+    "difficulty": 2,
+    "prompt": "Which statement explains the error?",
+    "code": "def area(w, h):\n    result = w * h\n      return result\n",
+    "options": [
+      "The return line is indented more than the line before it",
+      "area is a reserved word",
+      "w * h is not allowed inside a function",
+      "return must be written before result"
+    ],
+    "answer": 0,
+    "expected_error": "IndentationError",
+    "feedback_correct": "Correct. Statements in the same block must start in the same column; the extra indent is an 'unexpected indent'.",
+    "feedback_wrong": {
+      "1": "area is an ordinary name and is not reserved.",
+      "2": "Arithmetic is allowed inside functions.",
+      "3": "return normally comes last; the order is fine."
+    }
+  },
+  {
+    "id": "EX06",
+    "error_type": "IndentationError",
+    "misconception": "M_IndentIsCosmetic",
+    "difficulty": 3,
+    "prompt": "Why does Python reject the last line?",
+    "code": "def check(n):\n    if n > 0:\n        print(\"positive\")\n      print(\"done\")\n",
+    "options": [
+      "It is indented to a level that matches no enclosing block",
+      "print can be used only once per function",
+      "The if has no else branch",
+      "Strings may not contain the word done"
+    ],
+    "answer": 0,
+    "expected_error": "IndentationError",
+    "feedback_correct": "Correct. Six spaces match neither the if body (eight) nor the def body (four): 'unindent does not match any outer indentation level'.",
+    "feedback_wrong": {
+      "1": "A function can call print many times.",
+      "2": "if does not need an else branch.",
+      "3": "String contents never cause indentation errors."
+    }
+  },
+  {
+    "id": "EX07",
+    "error_type": "NameError",
+    "misconception": "M_UseBeforeDefinition",
+    "difficulty": 1,
+    "prompt": "Which error does this code raise?",
+    "code": "print(price * 2)\nprice = 4\n",
+    "options": [
+      "NameError",
+      "TypeError",
+      "SyntaxError",
+      "No error: it prints 8"
+    ],
+    "answer": 0,
+    "expected_error": "NameError",
+    "feedback_correct": "Correct. At the moment line 1 runs, price has not been assigned yet.",
+    "feedback_wrong": {
+      "1": "price * 2 is not evaluated, because price has no value yet; TypeError needs a value of the wrong type.",
+      "2": "The code is valid Python grammar; the problem only appears when the first line runs.",
+      "3": "Python executes line by line, so price is still undefined on the first line."
+    }
+  },
+  {
+    "id": "EX08",
+    "error_type": "NameError",
+    "misconception": "M_SpellingCaseTolerated",
+    "difficulty": 2,
+    "prompt": "Why does this code fail?",
+    "code": "Score = 90\nprint(score)\n",
+    "options": [
+      "score and Score are different names",
+      "print cannot display numbers",
+      "Score must be written in capitals",
+      "90 is too large for a variable"
+    ],
+    "answer": 0,
+    "expected_error": "NameError",
+    "feedback_correct": "Correct. Python is case-sensitive, so score was never defined.",
+    "feedback_wrong": {
+      "1": "print displays numbers without any problem.",
+      "2": "Capitals are allowed but not required; the names simply have to match.",
+      "3": "Python variables can hold very large numbers."
+    }
+  },
+  {
+    "id": "EX09",
+    "error_type": "NameError",
+    "misconception": "M_ScopeLeak",
+    "difficulty": 3,
+    "prompt": "Why does the last line fail?",
+    "code": "def make_total():\n    total = 10\n\nmake_total()\nprint(total)\n",
+    "options": [
+      "total exists only inside make_total",
+      "make_total was never called",
+      "print cannot read variables",
+      "total must be declared with the word var"
+    ],
+    "answer": 0,
+    "expected_error": "NameError",
+    "feedback_correct": "Correct. total is local to the function; use return to pass the value out.",
+    "feedback_wrong": {
+      "1": "The function is called on line 4, and it runs normally.",
+      "2": "print can read any variable that is in scope.",
+      "3": "Python has no var keyword; assignment creates variables."
+    }
+  },
+  {
+    "id": "EX10",
+    "error_type": "IndexError",
+    "misconception": "M_OffByOneIndex",
+    "difficulty": 1,
+    "prompt": "Which expression prints the last item without an error?",
+    "code": "days = [\"Mon\", \"Tue\", \"Wed\"]\nprint(days[3])\n",
+    "options": [
+      "days[2]",
+      "days[3]",
+      "days[len(days)]",
+      "days[4]"
+    ],
+    "answer": 0,
+    "expected_error": "IndexError",
+    "feedback_correct": "Correct. With three items the last valid index is 2 (or -1).",
+    "feedback_wrong": {
+      "1": "days[3] is the original mistake: the valid indexes are 0, 1 and 2.",
+      "2": "len(days) is 3, which is one past the last valid index.",
+      "3": "Index 4 is even further out of range."
+    }
+  },
+  {
+    "id": "EX11",
+    "error_type": "IndexError",
+    "misconception": "M_UncheckedIndexRange",
+    "difficulty": 2,
+    "prompt": "Which version avoids the error?",
+    "code": "results = []\nprint(results[0])\n",
+    "options": [
+      "if len(results) > 0: print(results[0])",
+      "if results[0]: print(results[0])",
+      "print(results[1])",
+      "results = results[0]"
+    ],
+    "answer": 0,
+    "expected_error": "IndexError",
+    "feedback_correct": "Correct. Checking the length first stops the invalid read.",
+    "feedback_wrong": {
+      "1": "Testing results[0] performs the same invalid access before the if can protect it.",
+      "2": "Index 1 is even less likely to exist in an empty list.",
+      "3": "That also reads results[0] from an empty list."
+    }
+  },
+  {
+    "id": "EX12",
+    "error_type": "IndexError",
+    "misconception": "M_OffByOneIndex",
+    "difficulty": 3,
+    "prompt": "When does the error occur?",
+    "code": "data = [4, 8, 15]\nfor i in range(len(data) + 1):\n    print(data[i])\n",
+    "options": [
+      "When i is 3, because data[3] does not exist",
+      "When i is 0, because lists start at 1",
+      "On the first line, because data is empty",
+      "It never fails; it prints 4, 8, 15 and 0"
+    ],
+    "answer": 0,
+    "expected_error": "IndexError",
+    "feedback_correct": "Correct. range(len(data) + 1) produces 0 to 3, one index too many.",
+    "feedback_wrong": {
+      "1": "Lists start at 0, so data[0] works and prints 4.",
+      "2": "data holds three numbers, so it is not empty.",
+      "3": "Python never invents an extra value; it raises an error instead."
+    }
+  },
+  {
+    "id": "EX13",
+    "error_type": "TypeError",
+    "misconception": "M_MixedTypeOperands",
+    "difficulty": 1,
+    "prompt": "Which change fixes the error?",
+    "code": "price = 5\nprint(\"Cost: \" + price)\n",
+    "options": [
+      "print(\"Cost: \" + str(price))",
+      "print(\"Cost: \" - price)",
+      "print(\"Cost: \" + price + 0)",
+      "print(Cost: price)"
+    ],
+    "answer": 0,
+    "expected_error": "TypeError",
+    "feedback_correct": "Correct. str(price) turns the number into text so the + joins two strings.",
+    "feedback_wrong": {
+      "1": "Subtracting from text is not supported either.",
+      "2": "Adding 0 does not remove the str + int mismatch.",
+      "3": "That line is not valid syntax."
+    }
+  },
+  {
+    "id": "EX14",
+    "error_type": "TypeError",
+    "misconception": "M_InputIsNumber",
+    "difficulty": 2,
+    "prompt": "Why does this code raise a TypeError when the user types 3?",
+    "code": "quantity = input(\"How many? \")\nprint(quantity + 1)\n",
+    "options": [
+      "input() returns text, and text + number is not allowed",
+      "input() cannot read digits",
+      "print cannot show the result of +",
+      "quantity is not defined"
+    ],
+    "answer": 0,
+    "expected_error": "TypeError",
+    "feedback_correct": "Correct. input() always returns a str; convert it with int() before calculating.",
+    "feedback_wrong": {
+      "1": "input() reads digits fine, but returns them as text.",
+      "2": "print can show any value.",
+      "3": "quantity is defined on the first line."
+    }
+  },
+  {
+    "id": "EX15",
+    "error_type": "TypeError",
+    "misconception": "M_OperationUnsupportedByType",
+    "difficulty": 3,
+    "prompt": "What does the error message mean?",
+    "code": "total = 100\nprint(total(5))\n",
+    "options": [
+      "total holds an int, and ints cannot be called like functions",
+      "5 is too small to pass to a function",
+      "print takes no arguments",
+      "total must be written in capitals"
+    ],
+    "answer": 0,
+    "expected_error": "TypeError",
+    "feedback_correct": "Correct. Round brackets after a name call it, so the name must refer to a function.",
+    "feedback_wrong": {
+      "1": "The size of the argument is irrelevant; the problem is calling total.",
+      "2": "print accepts arguments; the failure happens earlier, when total(5) is evaluated.",
+      "3": "Capitalisation is not the issue; total is simply not a function."
+    }
+  }
+]
